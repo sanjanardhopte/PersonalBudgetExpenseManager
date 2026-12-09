@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Budget & Expense Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="loginContainer">
+    <div id="loginBox">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboardContainer" style="display: none;">
+    <div class="toggle-container">
+      <input type="checkbox" id="toggleDark">
+      <label for="toggleDark" class="toggle-label"></label>
+    </div>
+
+    <header>
+      <h1>💸 Personal Budget & Expense Manager</h1>
+      <p>Track your spending and manage your money smartly.</p>
+    </header>
+
+    <main class="dashboard">
+      <section class="summary">
+        <div class="card income">
+          <h2>Total Income</h2>
+          <p id="income">₹5,00,000</p>
+        </div>
+        <div class="card expense">
+          <h2>Total Expenses</h2>
+          <p id="expenses">₹0</p>
+        </div>
+        <div class="card balance">
+          <h2>Balance</h2>
+          <p id="balance">₹5,00,000</p>
+        </div>
+      </section>
+
+      <section class="progress">
+        <h2>Spending Overview</h2>
+        <div class="bar">
+          <div class="fill" id="progressFill" style="width: 0%">0%</div>
+        </div>
+        <p id="progressText">You’ve used 0% of your monthly budget.</p>
+        <div class="warning" id="warningBox">⚠️ You’ve used more than 85% of your budget!</div>
+      </section>
+
+      <section class="add-expense">
+        <h2>Add New Expense</h2>
+        <form id="expenseForm">
+          <input type="text" id="title" placeholder="Expense Title" required />
+          <input type="number" id="amount" placeholder="Amount (₹)" required />
+          <select id="category">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Other</option>
+          </select>
+          <button type="submit">Add Expense</button>
+        </form>
+      </section>
+
+      <section class="history">
+        <h2>Expense History</h2>
+        <ul id="historyList"></ul>
+      </section>
+
+      <section class="category-summary">
+        <h2>Category Summary</h2>
+        <ul id="categorySummary"></ul>
+      </section>
+
+      <button id="resetBtn">Reset Monthly Data</button>
+      <button id="logoutBtn">Logout</button>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

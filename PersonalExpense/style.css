@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Budget & Expense Manager</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: #111;
+      transition: background 0.4s, color 0.4s;
+      min-height: 100vh;
+    }
+
+    body.dark {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f1f5f9;
+    }
+
+    .toggle-container {
+      position: fixed;
+      top: 1.5rem;
+      right: 2rem;
+      z-index: 1000;
+    }
+    .toggle-container input { display: none; }
+    .toggle-label {
+      width: 50px;
+      height: 25px;
+      background: #ccc;
+      border-radius: 25px;
+      position: relative;
+      cursor: pointer;
+      display: block;
+    }
+    .toggle-label::after {
+      content: "";
+      width: 21px;
+      height: 21px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: 0.4s;
+    }
+    .toggle-container input:checked + .toggle-label {
+      background: #0077b6;
+    }
+    .toggle-container input:checked + .toggle-label::after {
+      transform: translateX(25px);
+    }
+
+    #loginContainer, #dashboardContainer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    
+    #loginBox {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 3rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    body.dark #loginBox {
+      background: rgba(30, 41, 59, 0.95);
+      color: #f1f5f9;
+    }
+
+    #loginBox h2 {
+      margin-bottom: 1.5rem;
+      color: #0077b6;
+    }
+
+    body.dark #loginBox h2 {
+      color: #38bdf8;
+    }
+
+    #loginBox input {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    body.dark #loginBox input {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+
+    #loginBox button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #0077b6;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 16px;
+      margin-top: 1rem;
+    }
+
+    #loginBox button:hover {
+      background: #0096c7;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    body.dark header h1,
+    body.dark header p {
+      color: #f1f5f9;
+    }
+
+    .dashboard {
+      width: 90%;
+      max-width: 1100px;
+      margin: 2rem auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .summary {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 250px;
+      padding: 1.5rem;
+      border-radius: 15px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    body.dark .card {
+      background: rgba(30, 41, 59, 0.9);
+      color: #f1f5f9;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .income { border-left: 6px solid #38b000; }
+    .expense { border-left: 6px solid #ff4d6d; }
+    .balance { border-left: 6px solid #0077b6; }
+
+    .progress,
+    .add-expense,
+    .history,
+    .category-summary {
+      background: rgba(255,255,255,0.9);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    body.dark .progress,
+    body.dark .add-expense,
+    body.dark .history,
+    body.dark .category-summary {
+      background: rgba(30, 41, 59, 0.9);
+      color: #f1f5f9;
+    }
+
+    .progress h2,
+    .add-expense h2,
+    .history h2,
+    .category-summary h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .bar {
+      background: #e2e8f0;
+      border-radius: 20px;
+      height: 25px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    body.dark .bar {
+      background: #475569;
+    }
+
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38b000, #9ef01a);
+      text-align: right;
+      color: white;
+      padding-right: 10px;
+      line-height: 25px;
+      transition: width 0.6s;
+      font-weight: 600;
+    }
+
+    .warning {
+      display: none;
+      background: #ff4d6d;
+      color: white;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    #expenseForm {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #expenseForm input,
+    #expenseForm select {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    body.dark #expenseForm input,
+    body.dark #expenseForm select {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+
+    button {
+      padding: 12px 24px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #0077b6;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #0096c7;
+    }
+
+    #resetBtn {
+      background: #ff4d6d;
+    }
+
+    #resetBtn:hover {
+      background: #e63946;
+    }
+
+    #logoutBtn {
+      background: #6c757d;
+    }
+
+    #logoutBtn:hover {
+      background: #5a6268;
+    }
+
+    #historyList,
+    #categorySummary {
+      list-style: none;
+      padding: 0;
+    }
+
+    #historyList li,
+    #categorySummary li {
+      background: rgba(0, 119, 182, 0.1);
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 8px;
+      border-left: 3px solid #0077b6;
+    }
+
+    body.dark #historyList li,
+    body.dark #categorySummary li {
+      background: rgba(56, 189, 248, 0.1);
+      border-left-color: #38bdf8;
+    }
+
+    #progressText {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+  </style>

@@ -1,0 +1,389 @@
+Html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Budget & Expense Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="loginContainer">
+    <div id="loginBox">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboardContainer" style="display: none;">
+<header>
+      <h1>💸 Personal Budget & Expense Manager</h1>
+      <p>Track your spending and manage your money smartly.</p>
+    </header>
+
+    <div class="toggle-container">
+      <input type="checkbox" id="toggleDark">
+      <label for="toggleDark" class="toggle-label"></label>
+    </div>
+
+    <main class="dashboard">
+      <section class="summary">
+        <div class="card income">
+          <h2>Total Income</h2>
+          <p id="income">₹5,00,000</p>
+        </div>
+        <div class="card expense">
+          <h2>Total Expenses</h2>
+          <p id="expenses">₹0</p>
+        </div>
+        <div class="card balance">
+          <h2>Balance</h2>
+          <p id="balance">₹5,00,000</p>
+        </div>
+      </section>
+
+      <section class="progress">
+        <h2>Spending Overview</h2>
+        <div class="bar">
+          <div class="fill" id="progressFill" style="width: 0%">0%</div>
+        </div>
+        <p id="progressText">You’ve used 0% of your monthly budget.</p>
+        <div class="warning" id="warningBox">⚠️ You’ve used more than 85% of your budget!</div>
+      </section>
+
+      <section class="add-expense">
+        <h2>Add New Expense</h2>
+        <form id="expenseForm">
+          <input type="text" id="title" placeholder="Expense Title" required />
+          <input type="number" id="amount" placeholder="Amount (₹)" required />
+          <select id="category">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Other</option>
+          </select>
+          <button type="submit">Add Expense</button>
+        </form>
+      </section>
+
+      <section class="history">
+        <h2>Expense History</h2>
+        <ul id="historyList"></ul>
+      </section>
+
+      <section class="category-summary">
+        <h2>Category Summary</h2>
+        <ul id="categorySummary"></ul>
+      </section>
+
+      <button id="resetBtn">Reset Monthly Data</button>
+      <button id="logoutBtn">Logout</button>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+Css 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-image: url('image.jpeg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: #111;
+  transition: background 0.4s, color 0.4s;
+}
+
+body.dark {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+#loginContainer{
+background-image: url(‘image.jpg);
+background-size: cover;
+background-repeat: no-repeat;
+background-position: center;
+}
+#dashboardContainer{
+background-color: #baecfd;
+}
+.toggle-container {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+}
+.toggle-container input { display: none; }
+.toggle-label {
+  width: 50px;
+  height: 25px;
+  background: #ccc;
+  border-radius: 25px;
+  position: relative;
+  cursor: pointer;
+}
+.toggle-label::after {
+  content: "";
+  width: 21px;
+  height: 21px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: 0.4s;
+}
+.toggle-container input:checked + .toggle-label {
+  background: #0077b6;
+}
+.toggle-container input:checked + .toggle-label::after {
+  transform: translateX(25px);
+}
+
+#loginContainer, #dashboardContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+#loginBox {
+  background: #ffffffcc;
+  padding: 3rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  text-align: center;
+  width: 300px;
+}
+#loginBox input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+#loginBox button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #0077b6;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+.dashboard {
+  width: 90%;
+  max-width: 1100px;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.card {
+  flex: 1;
+  min-width: 250px;
+  padding: 1.5rem;
+  border-radius: 15px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.6);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.income { border-left: 6px solid #38b000; }
+.expense { border-left: 6px solid #ff4d6d; }
+.balance { border-left: 6px solid #0077b6; }
+.bar {
+  background: #e2e8f0;
+  border-radius: 20px;
+  height: 20px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38b000, #9ef01a);
+  text-align: right;
+  color: white;
+  padding-right: 10px;
+  line-height: 20px;
+  transition: width 0.6s;
+}
+.warning {
+  display: none;
+  background: #ff4d6d;
+  color: white;
+  padding: 0.8rem;
+  border-radius: 10px;
+  margin-top: 1rem;
+  text-align: center;
+}
+button {
+  padding: 10px 20px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #0077b6;
+  color: white;
+  cursor: pointer;
+}
+button:hover {
+  background: #0096c7;
+}
+Javascript
+const loginForm = document.getElementById('loginForm');
+const loginContainer = document.getElementById('loginContainer');
+const dashboardContainer = document.getElementById('dashboardContainer');
+const logoutBtn = document.getElementById('logoutBtn');
+const resetBtn = document.getElementById('resetBtn');
+const toggleDark = document.getElementById('toggleDark');
+
+let totalIncome = 500000;
+let totalExpenses = 0;
+let expenses = [];
+let currentUser = "";
+
+const incomeEl = document.getElementById('income');
+const expensesEl = document.getElementById('expenses');
+const balanceEl = document.getElementById('balance');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+const warningBox = document.getElementById('warningBox');
+const historyList = document.getElementById('historyList');
+const categorySummary = document.getElementById('categorySummary');
+
+// Apply saved dark mode
+if (localStorage.getItem('darkMode') === 'true') {
+  document.body.classList.add('dark');
+  toggleDark.checked = true;
+}
+
+toggleDark.addEventListener('change', () => {
+  document.body.classList.toggle('dark');
+  localStorage.setItem('darkMode', toggleDark.checked);
+});
+
+// LOGIN
+loginForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  if (!username || !password) {
+    alert("Please enter username and password!");
+    return;
+  }
+
+  currentUser = username.toLowerCase();
+  loginContainer.style.display = "none";
+  dashboardContainer.style.display = "flex";
+
+  // Load data specific to this user
+  loadUserData();
+});
+
+// LOGOUT
+logoutBtn.addEventListener('click', () => {
+  dashboardContainer.style.display = "none";
+  loginContainer.style.display = "flex";
+  loginForm.reset();
+  currentUser = "";
+});
+
+// RESET
+resetBtn.addEventListener('click', () => {
+  if (confirm("Reset all data for this month?")) {
+    localStorage.removeItem(`expenses_${currentUser}`);
+    localStorage.removeItem(`totalExpenses_${currentUser}`);
+    loadUserData();
+  }
+});
+
+// ADD EXPENSE
+document.getElementById('expenseForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const title = document.getElementById('title').value.trim();
+  const amount = parseInt(document.getElementById('amount').value);
+  const category = document.getElementById('category').value;
+  const date = new Date().toLocaleString();
+
+  if (amount > 0) {
+    const expense = { title, amount, category, date };
+    expenses.push(expense);
+    totalExpenses += amount;
+    updateUI();
+    saveUserData();
+    document.getElementById('expenseForm').reset();
+  }
+});
+
+// UPDATE UI
+function updateUI() {
+  const balance = totalIncome - totalExpenses;
+  expensesEl.textContent = `₹${totalExpenses}`;
+  balanceEl.textContent = `₹${balance}`;
+
+  const percent = Math.min(Math.round((totalExpenses / totalIncome) * 100), 100);
+  progressFill.style.width = percent + "%";
+  progressFill.textContent = percent + "%";
+  progressText.textContent = `You’ve used ${percent}% of your monthly budget.`;
+  warningBox.style.display = percent >= 85 ? "block" : "none";
+
+  // History
+  historyList.innerHTML = "";
+  expenses.forEach(e => {
+    const li = document.createElement('li');
+    li.textContent = `${e.title} - ₹${e.amount} [${e.category}] (${e.date})`;
+    historyList.appendChild(li);
+  });
+
+  updateCategorySummary();
+}
+
+// CATEGORY SUMMARY
+function updateCategorySummary() {
+  const summary = {};
+  expenses.forEach(e => {
+    summary[e.category] = (summary[e.category] || 0) + e.amount;
+  });
+
+  categorySummary.innerHTML = "";
+  for (let cat in summary) {
+    const li = document.createElement('li');
+    li.textContent = `${cat}: ₹${summary[cat]}`;
+    categorySummary.appendChild(li);
+  }
+}
+
+// SAVE USER DATA
+function saveUserData() {
+  if (!currentUser) return;
+  localStorage.setItem(`expenses_${currentUser}`, JSON.stringify(expenses));
+  localStorage.setItem(`totalExpenses_${currentUser}`, totalExpenses);
+}
+
+// LOAD USER DATA
+function loadUserData() {
+  if (!currentUser) return;
+  const savedExpenses = localStorage.getItem(`expenses_${currentUser}`);
+  expenses = savedExpenses ? JSON.parse(savedExpenses) : [];
+  totalExpenses = parseInt(localStorage.getItem(`totalExpenses_${currentUser}`)) || 0;
+  updateUI();
+}
+Final code
