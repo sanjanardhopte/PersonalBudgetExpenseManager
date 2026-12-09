@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Budget & Expense Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN / REGISTER -->
+  <div id="loginContainer">
+    <div id="loginBox">
+      <h2 id="authTitle">Login</h2>
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" autocomplete="username" required />
+        <input type="password" id="password" placeholder="Password" autocomplete="current-password" required />
+        <input type="password" id="confirmPassword" placeholder="Confirm password" autocomplete="new-password" style="display:none" />
+        <button type="submit" id="authBtn">Login</button>
+      </form>
+      <p id="authMsg" class="auth-msg"></p>
+      <p class="switch-text">
+        <span id="switchLabel">New here?</span>
+        <a href="#" id="switchMode">Create an account</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboardContainer" style="display: none;">
+    <div class="toggle-container">
+      <input type="checkbox" id="toggleDark">
+      <label for="toggleDark" class="toggle-label" title="Toggle dark mode"></label>
+    </div>
+
+    <header>
+      <h1>💸 Personal Budget & Expense Manager</h1>
+      <p id="welcome">Track your spending and manage your money smartly.</p>
+    </header>
+
+    <main class="dashboard">
+      <section class="summary">
+        <div class="card income">
+          <h2>Monthly Income</h2>
+          <p id="income">₹0</p>
+          <div class="income-edit">
+            <input type="number" id="incomeInput" min="1" step="0.01" placeholder="Set income" />
+            <button type="button" id="incomeBtn">Update</button>
+          </div>
+        </div>
+        <div class="card expense">
+          <h2>Total Expenses</h2>
+          <p id="expenses">₹0</p>
+        </div>
+        <div class="card balance">
+          <h2>Balance</h2>
+          <p id="balance">₹0</p>
+        </div>
+      </section>
+
+      <section class="progress">
+        <h2>Spending Overview</h2>
+        <div class="bar">
+          <div class="fill" id="progressFill" style="width: 0%">0%</div>
+        </div>
+        <p id="progressText">You’ve used 0% of your monthly budget.</p>
+        <div class="warning" id="warningBox"></div>
+      </section>
+
+      <section class="add-expense">
+        <h2 id="formTitle">Add New Expense</h2>
+        <form id="expenseForm">
+          <input type="text" id="title" placeholder="Expense Title" required />
+          <input type="number" id="amount" placeholder="Amount (₹)" min="0.01" step="0.01" required />
+          <select id="category">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Other</option>
+          </select>
+          <button type="submit" id="addBtn">Add Expense</button>
+          <button type="button" id="cancelEdit" style="display:none">Cancel</button>
+        </form>
+      </section>
+
+      <section class="history">
+        <h2>Expense History</h2>
+        <ul id="historyList"></ul>
+      </section>
+
+      <section class="category-summary">
+        <h2>Category Summary</h2>
+        <ul id="categorySummary"></ul>
+      </section>
+
+      <div class="actions">
+        <button id="exportBtn">Export CSV</button>
+        <button id="resetBtn">Reset Monthly Data</button>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
